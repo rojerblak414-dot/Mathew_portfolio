@@ -1,0 +1,1380 @@
+/* =====================================================
+   MATTHEW Portfolio — css/style.css
+   ສະຖາປັດຕະຍະກຳ: ດຳ + ແກ້ວ + ແສງຟ້າ ແບບເວັບພອດໂຟລິໂອທັນສະໄໝ
+   (ດຳນ້ອຍນຶ່ງ #050510 — ຕົວອັກສອນຂາວ — ຟ້າເນັ້ນ)
+   ແກ້ສີທັງໝົດໄດ້ທີ່ຕົວແປໃນ :root
+   ===================================================== */
+:root {
+  --bg: #050510;                        /* ພື້ນຫຼັງຫຼັກ — ດຳນ້ອຍນຶ່ງອອມຟ້າ */
+  --bg-alt: #090914;
+  --ink: #030308;
+  --card: rgba(255, 255, 255, 0.035);   /* ບັດແກ້ວຈາງ */
+  --card-hover: rgba(255, 255, 255, 0.07);
+  --card-border: rgba(255, 255, 255, 0.09);
+  --text: #f1f5f9;                      /* ຕົວອັກສອນຫຼັກ — ຂາວ */
+  --text-muted: #94a3b8;                /* ຕົວອັກສອນຮອງ — ເທົາຟ້າ */
+  --blue: #2c67ed;                      /* ຟ້າເນັ້ນ — ປຸ່ມ/ລິງກ໌/ໄອຄອນ */
+  --sky: #38bdf8;                       /* ຟ້າອ່ອນ — ຕົວອັກສອນໃຫຍ່ */
+  --neon: #7dd3fc;
+  --gradient: linear-gradient(120deg, var(--blue), var(--sky));
+  --gradient-soft: linear-gradient(120deg, rgba(44, 103, 237, 0.12), rgba(56, 189, 248, 0.12));
+  --radius: 18px;
+  --font-lao: "Noto Sans Lao", sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* =====================================================
+   ພື້ນຖານ
+   ===================================================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+
+body {
+  font-family: var(--font-lao);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+/* ລັອກເລື່ອນຕອນ welcome screen ຍັງໂຊ່ຢູ່ */
+body.loading { overflow: hidden; }
+
+/* ອະນູພາກລອຍພື້ນຫຼັງ — ຢູ່ໃຕ້ເນື້ອຫາທັງໝົດ */
+.particles-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+main, .footer { position: relative; z-index: 1; }
+
+/* ::selection + scrollbar ແບບພຣີມຽມ (Phase 3) */
+::selection { background: rgba(56, 189, 248, 0.32); color: #fff; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--blue), var(--sky));
+  border-radius: 99px;
+  border: 2px solid var(--bg);
+}
+
+h1, h2, h3, h4 { font-family: var(--font-lao); font-weight: 700; line-height: 1.4; }
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+code { font-family: var(--font-mono); font-size: 0.9em; color: var(--neon); }
+
+.container { width: min(1140px, 92%); margin-inline: auto; }
+
+.gradient-text {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* =====================================================
+   WELCOME / LOADING SCREEN (Phase 1)
+   ===================================================== */
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(44, 103, 237, 0.16), transparent 55%),
+    #050510;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+.welcome-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-inner { text-align: center; width: min(340px, 82vw); }
+
+.welcome-mark {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+  letter-spacing: 1px;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: welcome-float 2.4s ease-in-out infinite;
+}
+@keyframes welcome-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.welcome-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0.8rem;
+}
+.welcome-count {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 12vw, 4.4rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--text);
+  margin: 0.4rem 0 1rem;
+}
+.welcome-count small { font-size: 0.38em; color: var(--sky); margin-left: 0.15rem; }
+
+.welcome-track {
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+.welcome-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: var(--gradient);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.7);
+}
+.welcome-hint {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: rgba(148, 163, 184, 0.65);
+  margin-top: 1rem;
+  letter-spacing: 0.5px;
+}
+
+/* Edge glow — ໃຊ້ຮ່ວມກັບ .glass-card ທຸກບັດທີ່ຢາກໃຫ້ຕິດຕາມ cursor */
+.edge-glow { position: relative; overflow: hidden; }
+.edge-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(56, 189, 248, 0.17),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.edge-glow:hover::before { opacity: 1; }
+.edge-glow > * { position: relative; z-index: 1; }
+
+/* ບັດແກ້ວ — ຊິບສ່ວນຫຼັກຂອງເວັບ */
+.glass-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background 0.3s, border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.glass-card:hover {
+  background: var(--card-hover);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* =====================================================
+   ປຸ່ມ
+   ===================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.9rem;
+  border-radius: 999px;
+  font-family: var(--font-lao);
+  font-size: 1rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 6px 24px rgba(44, 103, 237, 0.45);
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(44, 103, 237, 0.6);
+}
+
+.btn-glass {
+  background: var(--card);
+  border-color: var(--card-border);
+  color: var(--text);
+  backdrop-filter: blur(10px);
+}
+.btn-glass:hover {
+  background: var(--card-hover);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-3px);
+}
+
+/* =====================================================
+   NAVBAR — ແຖບແກ້ວ + ປຸ່ມ chip
+   ===================================================== */
+.navbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  padding: 1rem 0;
+  transition: 0.35s;
+}
+.navbar.scrolled {
+  background: rgba(5, 5, 16, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 0.6rem 0;
+}
+
+/* 3 ຄອລັນ: logo ຊ້າຍ — ເມນູກາງ — ປຸ່ມເສັງຂວາ */
+.nav-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+.nav-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.logo {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--text);
+}
+.logo-bracket { color: var(--sky); }
+
+/* ແຖບປຸ່ມ chip ແບບເວັບຕົວຢ່າງ — ຕົວຢູ່ = ຂາວຈາງ */
+.nav-chips {
+  position: relative;
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* ຢາງ active ທີ່ເລື່ອນຕາມ chip (JS ຕັ້ງ width ແລະ translateX) */
+.nav-pill {
+  position: absolute;
+  top: 0.4rem;
+  left: 0;
+  height: calc(100% - 0.8rem);
+  width: 0;
+  border-radius: 999px;
+  background: var(--gradient);
+  box-shadow: 0 6px 20px rgba(44, 103, 237, 0.45);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), width 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s;
+  pointer-events: none;
+  z-index: 0;
+}
+.nav-pill.ready { opacity: 1; }
+
+.nav-chip {
+  position: relative;
+  z-index: 1;
+  padding: 0.4rem 1.05rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.25s, background 0.25s;
+  white-space: nowrap;
+}
+.nav-chip:hover { color: var(--text); background: rgba(255, 255, 255, 0.08); }
+.nav-chip.active {
+  background: transparent;
+  color: #fff;
+}
+.nav-chip.active:hover { background: transparent; }
+
+/* ປຸ່ມໄອຄອນ (ເມນູມືຖື + ເປີດ/ປິດສຽງ) */
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s, color 0.25s, transform 0.25s;
+}
+.icon-btn:hover {
+  background: var(--gradient);
+  border-color: transparent;
+  color: #fff;
+  transform: translateY(-2px);
+}
+.icon-btn:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+
+.hamburger { display: none; }
+
+.sound-toggle.active {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.5);
+  color: var(--sky);
+}
+.sound-toggle.active:hover { background: var(--gradient); color: #fff; }
+
+/* =====================================================
+   HERO
+   ===================================================== */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 7.5rem 0 4rem;
+  overflow: hidden;
+}
+
+/* ແສງຟ້າແບບ radial ຈາງ ໆ ຕົກແຕ່ງມຸມຈໍ */
+.hero-bg { position: absolute; inset: 0; pointer-events: none; }
+
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.glow-1 {
+  width: 560px; height: 560px;
+  top: -140px; left: 8%;
+  background: radial-gradient(circle, rgba(44, 103, 237, 0.28), transparent 70%);
+  filter: blur(60px);
+  animation: pulse 8s ease-in-out infinite;
+}
+.glow-2 {
+  width: 480px; height: 480px;
+  bottom: -120px; right: 4%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.16), transparent 70%);
+  filter: blur(70px);
+  animation: pulse 10s ease-in-out infinite reverse;
+}
+.glow-3 {
+  width: 320px; height: 320px;
+  top: 42%; left: 46%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.1), transparent 70%);
+  filter: blur(80px);
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.12); opacity: 0.75; }
+}
+
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 35%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 75%);
+}
+
+/* ດາວຕົກ — ແຕ່ລະເສັ້ນມີ delay ຕ່າງກັນ */
+.meteor-shower { position: absolute; inset: 0; overflow: hidden; }
+.meteor-shower span {
+  position: absolute;
+  top: -12%;
+  left: var(--x, 50%);
+  width: 2px;
+  height: 130px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(125, 211, 252, 0.35) 45%, transparent);
+  transform: rotate(28deg);
+  opacity: 0;
+  animation: meteor-fall 7s linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+.meteor-shower span:nth-child(1) { --x: 12%; --delay: 0s; }
+.meteor-shower span:nth-child(2) { --x: 34%; --delay: 1.6s; animation-duration: 8.5s; }
+.meteor-shower span:nth-child(3) { --x: 56%; --delay: 3.1s; }
+.meteor-shower span:nth-child(4) { --x: 74%; --delay: 4.7s; animation-duration: 9s; }
+.meteor-shower span:nth-child(5) { --x: 88%; --delay: 2.3s; }
+.meteor-shower span:nth-child(6) { --x: 48%; --delay: 5.8s; animation-duration: 7.8s; }
+
+@keyframes meteor-fall {
+  0% { transform: translate3d(0, -10vh, 0) rotate(28deg); opacity: 0; }
+  8% { opacity: 0.9; }
+  45% { opacity: 0.6; }
+  60% { transform: translate3d(-180px, 85vh, 0) rotate(28deg); opacity: 0; }
+  100% { transform: translate3d(-180px, 85vh, 0) rotate(28deg); opacity: 0; }
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr;
+  gap: 3rem;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--neon);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  border-radius: 999px;
+  margin-bottom: 1.5rem;
+  background: rgba(56, 189, 248, 0.05);
+}
+
+/* ຫົວຂໍ້ໃຫຍ່ — ບັດທຳອິດຟ້າ, ບັດທີສອງຂາວ */
+.hero-title {
+  font-size: clamp(2.1rem, 5.6vw, 3.9rem);
+  font-weight: 800;
+  line-height: 1.22;
+  margin-bottom: 0.9rem;
+}
+.hero-title-line { display: block; }
+
+.hero-role {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: clamp(1.1rem, 2.8vw, 1.5rem);
+  font-weight: 600;
+  color: var(--sky);
+  margin-bottom: 1.1rem;
+}
+.hero-role .fa-terminal { font-size: 0.85em; color: var(--neon); }
+
+.cursor { color: var(--sky); animation: blink 1s step-end infinite; font-weight: 400; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.hero-desc {
+  color: var(--text-muted);
+  max-width: 500px;
+  margin-bottom: 1.9rem;
+}
+
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.2rem; }
+
+/* ແຖວ FIND ME */
+.hero-find { display: flex; align-items: center; gap: 0.7rem; }
+.find-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  color: var(--text-muted);
+  margin-right: 0.3rem;
+}
+.find-icon {
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  color: var(--text-muted);
+  transition: 0.3s;
+}
+.find-icon:hover {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(44, 103, 237, 0.45);
+}
+
+/* =====================================================
+   LANYARD 3D — React Bits (Three.js/WebGL), adapted to vanilla JS
+   ===================================================== */
+.hero-photo {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  min-height: 560px;
+}
+.hero-photo .lanyard-3d {
+  width: 100%;
+  max-width: 520px;
+  height: 560px;
+}
+
+.scroll-down {
+  position: absolute;
+  bottom: 1.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  animation: bounce 2s infinite;
+  z-index: 2;
+}
+@keyframes bounce {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 10px); }
+}
+
+/* =====================================================
+   SECTION ທົ່ວໄປ
+   ===================================================== */
+.section { padding: 6rem 0; position: relative; }
+.section-alt { background: var(--bg-alt); }
+
+.section-kicker {
+  font-family: var(--font-mono);
+  color: var(--sky);
+  text-align: center;
+  margin-bottom: 0.4rem;
+  letter-spacing: 1px;
+}
+
+.section-title {
+  font-size: clamp(1.7rem, 4.5vw, 2.5rem);
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-sub {
+  text-align: center;
+  color: var(--text-muted);
+  margin-top: -2.2rem;
+  margin-bottom: 3rem;
+}
+
+/* =====================================================
+   ABOUT
+   ===================================================== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.85fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.about-text { display: flex; flex-direction: column; gap: 1.4rem; }
+.about-text .glass-card { padding: 1.7rem 1.9rem; }
+.about-text p { color: var(--text-muted); }
+.about-text p + p { margin-top: 1rem; }
+.about-text strong { color: var(--text); }
+
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem;
+}
+.fact {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.2rem;
+}
+.fact > i {
+  font-size: 1.1rem;
+  width: 44px; height: 44px;
+  flex-shrink: 0;
+  display: grid; place-items: center;
+  border-radius: 12px;
+  background: var(--gradient-soft);
+  color: var(--sky);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+.fact-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--neon);
+}
+.fact-value { font-weight: 600; font-size: 0.92rem; }
+
+.about-media { position: relative; }
+
+.about-orbit {
+  position: relative;
+  max-width: 380px;
+  margin-inline: auto;
+  isolation: isolate;
+}
+.about-photo-frame {
+  border-radius: var(--radius);
+  padding: 6px;
+  background: var(--gradient);
+  box-shadow: 0 18px 44px rgba(44, 103, 237, 0.3);
+  position: relative;
+  z-index: 2;
+}
+.about-photo-frame img {
+  border-radius: calc(var(--radius) - 4px);
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+
+/* ວົງໂຄຈອນຕົກແຕ່ງຮອບຮູບ */
+.orbit-ring {
+  position: absolute;
+  left: 50%; top: 50%;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 50%;
+  transform-origin: center;
+  pointer-events: none;
+  z-index: 1;
+}
+.orbit-ring-1 {
+  width: 118%; height: 62%;
+  margin: -31% 0 0 -59%;
+  transform: rotate(-24deg);
+  border-color: rgba(56, 189, 248, 0.32);
+  animation: orbit-spin 14s linear infinite;
+}
+.orbit-ring-2 {
+  width: 96%; height: 128%;
+  margin: -64% 0 0 -48%;
+  transform: rotate(32deg);
+  border-color: rgba(99, 102, 241, 0.24);
+  animation: orbit-spin 20s linear infinite reverse;
+}
+@keyframes orbit-spin {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+.orbit-dot {
+  position: absolute;
+  left: 6%; top: 18%;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--sky);
+  box-shadow: 0 0 18px var(--sky);
+  z-index: 3;
+  animation: live-pulse 2s infinite;
+}
+
+.photo-note {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  margin-top: 0.8rem;
+}
+
+/* =====================================================
+   EDUCATION + EXPERIENCE — ແຖວບັດເລື່ອງລາວ
+   ===================================================== */
+.track {
+  display: grid;
+  gap: 1.4rem;
+  max-width: 820px;
+  margin-inline: auto;
+}
+
+.track-item {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.8rem;
+}
+.track-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 44px rgba(44, 103, 237, 0.12);
+}
+
+.track-icon {
+  width: 58px; height: 58px;
+  flex-shrink: 0;
+  display: grid; place-items: center;
+  border-radius: 16px;
+  background: var(--gradient);
+  color: #fff;
+  font-size: 1.35rem;
+  box-shadow: 0 8px 22px rgba(44, 103, 237, 0.4);
+}
+
+.track-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+.track-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--neon);
+  border: 1px solid rgba(125, 211, 252, 0.3);
+  background: rgba(56, 189, 248, 0.06);
+  border-radius: 99px;
+  padding: 0.2rem 0.75rem;
+}
+.track-year {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.track-body h3 { font-size: 1.25rem; }
+.track-role { color: var(--sky); font-weight: 600; font-size: 0.95rem; margin-bottom: 0.6rem; }
+.track-desc { color: var(--text-muted); font-size: 0.95rem; }
+
+.track-photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+}
+
+.photo-placeholder {
+  aspect-ratio: 4/3;
+  display: grid;
+  place-content: center;
+  gap: 0.25rem;
+  text-align: center;
+  border: 2px dashed rgba(56, 189, 248, 0.3);
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.04);
+  color: var(--text-muted);
+  transition: 0.3s;
+}
+.photo-placeholder:hover { border-color: var(--sky); background: rgba(56, 189, 248, 0.08); }
+.photo-placeholder i { font-size: 1.5rem; color: var(--sky); }
+.photo-placeholder span { font-weight: 600; font-size: 0.82rem; }
+
+.exp-note {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 0.9rem;
+}
+.track-body .exp-note { text-align: left; }
+
+/* Stats grid — ຕົວເລກນັບຂຶ້ນດ້ວຍ JS */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  max-width: 820px;
+  margin: 2rem auto 0;
+}
+.stat-card {
+  padding: 1.4rem 1rem;
+  text-align: center;
+}
+.stat-card:hover { transform: translateY(-5px); border-color: rgba(56, 189, 248, 0.4); }
+.stat-number {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  font-weight: 900;
+  line-height: 1.1;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.stat-label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.4rem;
+}
+
+/* =====================================================
+   SKILLS
+   ===================================================== */
+.skill-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.1rem;
+}
+
+.skill-card {
+  padding: 1.7rem 1.2rem;
+  text-align: center;
+}
+.skill-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: 0 16px 40px rgba(44, 103, 237, 0.15);
+}
+
+.skill-card > i {
+  font-size: 2.7rem;
+  display: block;
+  margin-bottom: 0.8rem;
+  transition: transform 0.3s;
+}
+.skill-card:hover > i { transform: scale(1.18); }
+
+.skill-card h4 { font-size: 1.05rem; }
+.skill-card p { color: var(--text-muted); font-size: 0.83rem; }
+
+/* =====================================================
+   MUSIC — ບັດເພງແບບ Spotify
+   ===================================================== */
+.music-wrap { max-width: 720px; }
+
+.music-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.6rem 1.8rem;
+  max-width: 560px;
+  margin-inline: auto;
+}
+.music-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 44px rgba(44, 103, 237, 0.12);
+}
+
+.music-art {
+  width: 86px; height: 86px;
+  flex-shrink: 0;
+  display: grid; place-items: center;
+  border-radius: 16px;
+  background: var(--gradient);
+  color: #fff;
+  font-size: 2.2rem;
+  box-shadow: 0 10px 26px rgba(44, 103, 237, 0.4);
+}
+
+.music-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--neon);
+  margin-bottom: 0.3rem;
+}
+.live-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: live-pulse 1.6s infinite;
+}
+@keyframes live-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+  50% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+}
+
+.music-info h3 { font-size: 1.1rem; }
+.music-info > p { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 0.8rem; }
+
+.music-bar {
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.music-progress {
+  height: 100%;
+  width: 40%;
+  background: var(--gradient);
+  border-radius: 99px;
+  animation: music-flow 18s linear infinite;
+}
+@keyframes music-flow {
+  0% { width: 8%; }
+  100% { width: 92%; }
+}
+
+/* ເພງຕົວຢ່າງ + ປຸ່ມລິງກ໌ Spotify (ຍັງບໍ່ແມ່ນ iframe ຈິງ) */
+.music-card {
+  background:
+    radial-gradient(circle at 12% 20%, rgba(56, 189, 248, 0.12), transparent 55%),
+    var(--card);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.08), 0 18px 50px rgba(44, 103, 237, 0.16);
+}
+.music-card:hover {
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow: 0 0 32px rgba(56, 189, 248, 0.22), 0 18px 50px rgba(44, 103, 237, 0.2);
+}
+.music-info h3 small, .music-info > p small {
+  font-size: 0.65em;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.music-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--sky);
+  padding: 0.45rem 1rem;
+  border-radius: 99px;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  background: rgba(56, 189, 248, 0.07);
+  transition: 0.25s;
+}
+.music-link:hover {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: var(--sky);
+  transform: translateY(-2px);
+}
+
+/* =====================================================
+   PROJECTS
+   ===================================================== */
+/* Tab filter — pill buttons */
+.project-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: -1.2rem 0 2rem;
+}
+.project-tab {
+  font-family: var(--font-lao);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 0.5rem 1.3rem;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  cursor: pointer;
+  transition: 0.25s;
+}
+.project-tab:hover { color: var(--text); border-color: rgba(56, 189, 248, 0.4); }
+.project-tab.active {
+  color: #fff;
+  border-color: transparent;
+  background: var(--gradient);
+  box-shadow: 0 6px 20px rgba(44, 103, 237, 0.4);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+  margin-bottom: 1.2rem;
+}
+
+.project-card { overflow: hidden; }
+.project-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: 0 18px 44px rgba(44, 103, 237, 0.15);
+}
+
+/* ຊ່ອງຮູບ — ກຽມພ້ອມຮັບ <img> ຈິງໃນອະນາຄົດ */
+.project-thumb {
+  aspect-ratio: 16/9;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(44, 103, 237, 0.35), transparent 60%),
+    radial-gradient(circle at 75% 80%, rgba(56, 189, 248, 0.25), transparent 60%),
+    var(--bg-alt);
+  border-bottom: 1px solid var(--card-border);
+}
+.project-thumb img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.project-card:hover .project-thumb img { transform: scale(1.08); }
+
+.thumb-placeholder {
+  display: grid;
+  place-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  transition: 0.3s;
+}
+.thumb-placeholder i { font-size: 2.8rem; color: rgba(255, 255, 255, 0.85); }
+.project-card:hover .thumb-placeholder i { transform: scale(1.12); color: var(--sky); }
+
+/* Liquid metal border — ແສງວົງຈອນຕາມຂອບບັດ */
+@property --border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.project-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--border-angle),
+    transparent 0 55%,
+    var(--sky) 65%,
+    #ffffff 72%,
+    var(--blue) 80%,
+    transparent 90% 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+  z-index: 3;
+}
+.project-card:hover::after {
+  opacity: 1;
+  animation: liquid-border 3s linear infinite;
+}
+@keyframes liquid-border { to { --border-angle: 360deg; } }
+
+/* ສະຖານະທີ່ຖືກກອງອອກ */
+.project-card.filtered-out { display: none; }
+
+.project-body { padding: 1.4rem; }
+.project-body h3 { font-size: 1.12rem; margin-bottom: 0.4rem; }
+.project-body > p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.9rem; }
+
+.project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.9rem; }
+.project-tags span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.22rem 0.7rem;
+  border-radius: 99px;
+  color: var(--sky);
+  background: rgba(44, 103, 237, 0.12);
+  border: 1px solid rgba(44, 103, 237, 0.3);
+}
+
+.project-links { display: flex; gap: 0.6rem; }
+.project-links a {
+  width: 36px; height: 36px;
+  display: grid; place-items: center;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  transition: 0.3s;
+}
+.project-links a:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* =====================================================
+   CONTACT
+   ===================================================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1.4rem 1.6rem;
+}
+.contact-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: 0 14px 38px rgba(44, 103, 237, 0.15);
+}
+
+.contact-card > i:first-child {
+  font-size: 1.7rem;
+  width: 58px; height: 58px;
+  flex-shrink: 0;
+  display: grid; place-items: center;
+  border-radius: 16px;
+  background: var(--gradient);
+  color: #fff;
+}
+.contact-card > div { flex: 1; }
+.contact-card h3 { font-size: 1.05rem; }
+.contact-card p { color: var(--text-muted); font-size: 0.88rem; }
+.contact-arrow { color: var(--text-muted); transition: 0.3s; }
+.contact-card:hover .contact-arrow { color: var(--sky); transform: translateX(4px); }
+
+.contact-cta { text-align: center; margin-top: 3rem; }
+.cta-code {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: clamp(0.85rem, 2.4vw, 1.1rem);
+  color: var(--text-muted);
+  padding: 1rem 1.8rem;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.cta-code .c-key { color: var(--sky); }
+.cta-code .c-attr { color: #93c5fd; }
+.cta-code .c-func { color: #7ee787; }
+
+.contact-item h4 { font-size: 1rem; }
+.contact-item p { color: var(--text-muted); font-size: 0.92rem; }
+
+.contact-form {
+  background: var(--card);
+  padding: 1.8rem;
+  border-radius: var(--radius);
+  border: 1px solid rgba(122, 100, 255, 0.15);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.85rem 1rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.3s;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--purple);
+}
+
+.form-status {
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  color: var(--blue);
+  text-align: center;
+}
+
+/* =====================================================
+   FOOTER — 3 ຄອລັນ
+   ===================================================== */
+.footer {
+  background: var(--ink);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 3.5rem 0 1.5rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.8fr;
+  gap: 3rem;
+  margin-bottom: 2.5rem;
+}
+
+.footer-name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.7rem;
+  letter-spacing: 1px;
+}
+.footer-name-suffix { color: var(--sky); }
+
+.footer-tagline {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 0.7rem;
+  max-width: 320px;
+}
+
+.footer-col h4 {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+.footer-col li { margin-bottom: 0.5rem; }
+.footer-col a {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  transition: color 0.3s;
+}
+.footer-col a:hover { color: var(--sky); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 1.4rem;
+  text-align: center;
+}
+.footer-bottom p { color: #64748b; font-size: 0.82rem; }
+
+/* ປຸ່ມກັບຂຶ້ນເທິງສຸດ */
+.back-top {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  backdrop-filter: blur(10px);
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: 0.3s;
+  z-index: 90;
+}
+.back-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-top:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+  transform: translateY(-4px);
+}
+
+/* =====================================================
+   ເອັບເຟັກເຜີຍແຜ່ນເນື້ອຫາຕອນເລື່ອນ (data-reveal)
+   ===================================================== */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+[data-reveal].visible { opacity: 1; transform: translateY(0); }
+
+/* =====================================================
+   ຈໍມືຖື
+   ===================================================== */
+/* ຫຍໍ້ chip ໜ່ອຍເພື່ອໃຫ້ເມນູກາງຍັງພໍດີກັບ logo ແລະປຸ່ມເສັງ */
+@media (max-width: 1000px) {
+  .nav-chip { padding: 0.4rem 0.75rem; font-size: 0.85rem; }
+  .nav-chips { gap: 0.25rem; }
+}
+
+@media (max-width: 960px) {
+  /* ຮັກສາຮູບໂປຣໄຟລ໌ໄວ້ດ້ານຂວາແບບເດີມ — ບໍ່ດັນຂຶ້ນມາກາງ */
+  .hero-inner { grid-template-columns: 1.1fr 0.9fr; gap: 2rem; }
+  /* ເຊືອກສັ້ນລົງເລັກນ້ອຍ ແຕ່ຍັງໃຫ້ປາຍເຊືອກບັນຈົບກັນທີ່ຕາເກັບ */
+
+  .about-grid { grid-template-columns: 1fr; }
+  .about-media { max-width: 380px; margin-inline: auto; }
+
+  .skill-cards { grid-template-columns: repeat(2, 1fr); }
+  .projects-grid, .track-photos { grid-template-columns: 1fr; }
+  .projects-grid { max-width: 480px; margin-inline: auto; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+@media (max-width: 700px) {
+  /* ຈໍເລັກຫຼາຍຄ່ອຍຊ້ອນກັນ ແຕ່ຮູບຢູ່ລຸ່ມຂໍ້ຄວາມ ບໍ່ຂຶ້ນມາກາງ */
+  .hero-inner { grid-template-columns: 1fr; text-align: center; }
+  .hero-role { justify-content: center; }
+  .hero-desc, .hero-actions { margin-inline: auto; }
+  .hero-actions, .hero-find { justify-content: center; }
+  .hero-photo { order: 2; min-height: 440px; }
+  .hero-photo .lanyard-3d { height: 440px; max-width: 420px; }
+
+  .nav-inner { grid-template-columns: 1fr auto; } /* ເມນູອອກຈາກ flow ແລ້ວ ເຫຼືອ logo + ປຸ່ມ */
+  .hamburger { display: grid; }
+  /* Phase 3: ເມນູມືຖືເລື່ອນລົງຈາກເທິງ (slide-down) ແທນດ້ານຂ້າງ */
+  .nav-chips {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    flex-direction: column;
+    gap: 0.4rem;
+    border-radius: 0 0 18px 18px;
+    border: none;
+    border-bottom: 1px solid var(--card-border);
+    background: rgba(9, 9, 20, 0.97);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 5.4rem 1.2rem 1.4rem;
+    max-height: calc(100dvh - 3rem);
+    overflow-y: auto;
+    transform: translateY(-120%);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  }
+  .nav-chips.open { transform: translateY(0); }
+  .nav-chip { padding: 0.7rem 1.1rem; font-size: 1.05rem; }
+  .nav-pill { display: none; }
+
+  .about-facts { grid-template-columns: 1fr; }
+  .music-card { flex-direction: column; text-align: center; }
+  .music-live { justify-content: center; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 620px) {
+  .stats-grid { gap: 0.7rem; }
+  .stat-card { padding: 1.1rem 0.7rem; }
+  .orbit-ring-1 { width: 108%; margin-left: -54%; }
+  .orbit-ring-2 { width: 88%; margin-left: -44%; }
+  .project-tabs { gap: 0.35rem; }
+  .project-tab { padding: 0.45rem 1rem; font-size: 0.82rem; }
+}
+
+@media (max-width: 520px) {
+  .section { padding: 4.5rem 0; }
+  .section-title { margin-bottom: 2rem; }
+  .about-orbit { max-width: 300px; }
+  .track-item { flex-direction: column; gap: 1rem; padding: 1.4rem; }
+  .contact-card { padding: 1.1rem 1.2rem; }
+  .cta-code { padding: 0.85rem 1rem; }
+}
+
+@media (max-width: 480px) {
+  .container { width: 90%; }
+  .hero { padding-top: 6rem; }
+  .hero-tagline { font-size: 0.82rem; padding: 0.4rem 0.85rem; }
+  .hero-actions { width: 100%; }
+  .hero-actions .btn { flex: 1; justify-content: center; padding: 0.75rem 1rem; font-size: 0.9rem; }
+  .find-label { display: none; }
+  .find-icon { width: 38px; height: 38px; }
+  .skill-cards { gap: 0.7rem; }
+  .skill-card { padding: 1.3rem 0.6rem; }
+  .skill-card > i { font-size: 2.1rem; }
+  .project-body { padding: 1.1rem; }
+  .footer { padding-top: 2.5rem; }
+  .back-top { bottom: 1rem; right: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+  /* ປິດเอฟເຟັກພື້ນຫຼັງທັງໝົດເມື່ອຜູ້ໃຊ້ຕັ້ງຄ່າຫຼຸດການເຄື່ອນໄຫວ */
+  .meteor-shower, .particles-canvas, .orbit-ring, .orbit-dot { display: none; }
+  .nav-pill { transition: none; }
+}

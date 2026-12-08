@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===== SEO Metadata ===== -->
+  <title>Matthew | Novice Seub KEOMANEESOUK — Programmer &amp; App Developer</title>
+  <meta name="description" content="ພອດໂຟລິໂອສ່ວນຕົວຂອງ Seub (Matthew) — Programmer & App Developer ຈາກສປປ ລາວ 🇱🇦" />
+  <meta name="author" content="Novice Seub KEOMANEESOUK" />
+  <meta property="og:title" content="Matthew — Programmer & App Developer" />
+  <meta property="og:description" content="Personal portfolio of Seub (Matthew) from Laos 🇱🇦" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/profile-DCTpfyLA.jpg" />
+
+  <!-- ຖ້າ JS ບໍ່ໂຫຼດ → ບໍ່ໃຫ້ໜ້າ welcome ບັງເວັບໄວ້ -->
+  <noscript><style>.welcome-screen{display:none!important}body.loading{overflow:auto!important}</style></noscript>
+
+  <!-- ===== Fonts ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- ===== Icons ===== -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+
+  <script type="module" crossorigin src="/assets/index-DByC0uMg.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-kywTqz_G.css">
+</head>
+<body class="loading">
+
+  <!-- ===== PARTICLES CANVAS — ອະນູພາກລອຍພື້ນຫຼັງ (ວາດດ້ວຍ JS) ===== -->
+  <canvas id="particlesCanvas" class="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- ===== NAVBAR — ແຖບແກ້ວລອຍ ມີປຸ່ມ chip ຈຸດຢູ່ ===== -->
+  <header class="navbar" id="navbar">
+    <nav class="container nav-inner">
+      <a href="#home" class="logo">
+        <span class="logo-bracket">&lt;</span>Matthew<span class="logo-bracket">/&gt;</span>
+      </a>
+
+      <div class="nav-chips" id="navLinks">
+        <!-- ຢາງເລື່ອນ (sliding pill) — JS ຄຳນວນຕຳແໜ່ງຕາມ chip ທີ່ active -->
+        <span class="nav-pill" id="navPill" aria-hidden="true"></span>
+        <a href="#home" class="nav-chip active">Home</a>
+        <a href="#about" class="nav-chip">ກ່ຽວກັບຂ້ອຍ</a>
+        <a href="#education" class="nav-chip">ການສຶກສາ</a>
+        <a href="#experience" class="nav-chip">ປະສົບການ</a>
+        <a href="#projects" class="nav-chip">ໂຄງການ</a>
+        <a href="#contact" class="nav-chip">ຕິດຕໍ່</a>
+      </div>
+
+      <div class="nav-actions">
+        <!-- ປຸ່ມເປີດ/ປິດສຽງ — ສ້າງສຽງດ້ວຍ Web Audio API -->
+        <button class="sound-toggle icon-btn" id="soundToggle" aria-label="ເປີດສຽງ" aria-pressed="false" title="ເປີດສຽງ">
+          <i class="fa-solid fa-volume-xmark"></i>
+        </button>
+        <button class="hamburger icon-btn" id="hamburger" aria-label="ເປີດເມນູ">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== WELCOME / LOADING SCREEN — fade-out ຫຼັງໂຫຼດເສັດ ===== -->
+  <div class="welcome-screen" id="welcomeScreen" role="status" aria-live="polite">
+    <div class="welcome-inner">
+      <span class="welcome-mark">&lt;Matthew/&gt;</span>
+      <p class="welcome-label">ກຳລັງກຽມພອດໂຟລິໂອ...</p>
+      <p class="welcome-count"><span id="welcomePercent">0</span><small>%</small></p>
+      <div class="welcome-track"><div class="welcome-bar" id="welcomeBar"></div></div>
+      <p class="welcome-hint">Programmer &amp; App Developer — ສປປ ລາວ 🇱🇦</p>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ==================================================
+         HERO — "ຍິນດີຕ້ອນຮັບ" + ບັດແຂວນເຊືອກ (lanyard)
+    =================================================== -->
+    <section class="hero" id="home">
+      <div class="hero-bg">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="glow glow-3"></div>
+        <div class="grid-overlay"></div>
+        <!-- ດາວຕົກ — ເພີ່ມ/ລົບ <span> ໄດ້ເພື່ອປັບຄວາມໜາແໜ້ນ -->
+        <div class="meteor-shower" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span>
+        </div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-text">
+       
+          <h1 class="hero-title" data-reveal>
+            <span class="hero-title-line gradient-text">ຍິນດີຕ້ອນຮັບ</span>
+            <span class="hero-title-line">ສູ່ພອດໂຟລິໂອຂອງຂ້ອຍ</span>
+          </h1>
+
+          <h2 class="hero-role" data-reveal>
+            <i class="fa-solid fa-terminal"></i>
+            <span id="typewriter"></span><span class="cursor">_</span>
+          </h2>
+
+          <p class="hero-desc" data-reveal>
+            ເລີ່ມຈາກຄວາມຢາກຮູ້ ມື້ນີ້ກາຍເປັນຄວາມຫຼົງໃຫຼ
+            ຂ້ອຍມັກລອງຫຼິ້ນໂຄດ ສຳຫຼວດເຕັກໂນໂລຊີໃໝ່ໆ
+            ແລະ ປ່ຽນໄອເດຍໃຫ້ກາຍເປັນຜົນງານທີ່ຈັບຕ້ອງໄດ້ຈິງ
+            ທັງເວັບ ແລະ ແອັບພລິເຄຊັນ
+          </p>
+
+          <div class="hero-actions" data-reveal>
+            <a href="#projects" class="btn btn-primary">
+              <i class="fa-solid fa-eye"></i> ເບິ່ງໂຄງການ
+            </a>
+            <a href="#contact" class="btn btn-glass">
+              <i class="fa-solid fa-paper-plane"></i> ຕິດຕໍ່ຂ້ອຍ
+            </a>
+          </div>
+
+          <div class="hero-find" data-reveal>
+            <span class="find-label">FIND ME</span>
+            <!-- TODO: ຊື່/ລິງກ໌ດ້ານລຸ່ມເປັນຂໍ້ມູນປອມ ແທນທີ່ດ້ວຍຂໍ້ມູນຈິງໄດ້ເລີຍ -->
+            <a href="#" class="find-icon" aria-label="Facebook — Matthew S. (demo)" title="Matthew S. (demo)"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.tiktok.com/@thunjiro" target="_blank" rel="noopener" class="find-icon" aria-label="TikTok @thunjiro" title="@thunjiro"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" class="find-icon" aria-label="Email — matthew.demo@example.com" title="matthew.demo@example.com"><i class="fa-solid fa-envelope"></i></a>
+            <a href="#" class="find-icon" aria-label="GitHub — @matthew-demo" title="@matthew-demo"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </div>
+
+        <!-- ===== Lanyard 3D — React Bits (React + Three.js/WebGL) ===== -->
+        <div class="hero-photo" data-reveal>
+          <div class="lanyard-3d" id="lanyardMount" aria-label="Interactive 3D student lanyard"></div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-down" aria-label="ເລື່ອນລົງ">
+        <i class="fa-solid fa-chevron-down"></i>
+      </a>
+    </section>
+
+    <!-- ==================================================
+         ABOUT — ກ່ຽວກັບຂ້ອຍ
+    =================================================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <p class="section-kicker" data-reveal>About Me</p>
+        <h2 class="section-title" data-reveal>
+          ສະບາຍດີ, ຂ້ອຍຄື <span class="gradient-text">Matthew</span>
+        </h2>
+
+        <div class="about-grid">
+          <div class="about-text" data-reveal>
+            <div class="glass-card edge-glow">
+              <p>
+                ຂ້ອຍເປັນ <strong>ນັກພັດທະນາຣຸ່ນເລີ່ມຕົ້ນ</strong> ທີ່ສຸມໃສ່ການພັດທະນາ
+                ເຕັກໂນໂລຊີທີ່ມີປະໂຫຍດ ແລະ ໜ້າສົນໃຈ
+                ມັກປະສົມປະສານໂຄດ ການອອກແບບ ແລະ ປະສົບການຂອງຜູ້ໃຊ້
+                ເພື່ອສ້າງຜະລິດຕະພັນດິຈິຕອນທີ່ຈື່ຈຳ
+              </p>
+              <p>
+                ດ້ວຍ HTML, CSS, JavaScript ແລະ Flutter
+                ຂ້ອຍປ່ຽນໄອເດຍໃຫ້ກາຍເປັນແອັບພລິເຄຊັນທີ່ຄົນໃຊ້ໄດ້ຈິງ
+                ກຳລັງສຶກສາຢູ່ວິທະຍາໄລລາວ ທ໊ອບ ສາຂາ IT    Developer ປີ III
+              </p>
+            </div>
+
+            <div class="about-facts">
+              <div class="fact glass-card">
+                <i class="fa-solid fa-user"></i>
+                <div>
+                  <span class="fact-label">ຊື່ເຕັມ</span>
+                  <span class="fact-value">Novice Seub KEOMANEESOUK</span>
+                </div>
+              </div>
+              <div class="fact glass-card">
+                <i class="fa-solid fa-earth-asia"></i>
+                <div>
+                  <span class="fact-label">ປະເທດ</span>
+                  <span class="fact-value">ສປປ ລາວ 🇱🇦</span>
+                </div>
+              </div>
+              <div class="fact glass-card">
+                <i class="fa-solid fa-briefcase"></i>
+                <div>
+                  <span class="fact-label">ຕຳແໜ່ງ</span>
+                  <span class="fact-value">Programmer &amp; App Developer</span>
+                </div>
+              </div>
+              <div class="fact glass-card">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <div>
+                  <span class="fact-label">ກຳລັງສຶກສາ</span>
+                  <span class="fact-value">IT – App Developer ປີ III</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-media" data-reveal>
+            <!-- ວົງໂຄຈອນຕົກແຕ່ງຮອບຮູບ (Easter-egg vibe) -->
+            <div class="about-orbit">
+              <span class="orbit-ring orbit-ring-1" aria-hidden="true"></span>
+              <span class="orbit-ring orbit-ring-2" aria-hidden="true"></span>
+              <span class="orbit-dot" aria-hidden="true"></span>
+              <div class="about-photo-frame">
+                <img src="/assets/profile-DCTpfyLA.jpg" alt="ຮູບສ່ວນຕົວຂອງ Matthew" />
+              </div>
+            </div>
+            <p class="photo-note">📷 ຮູບເພີ່ມເຕີມໃສ່ທີ່: <code>images/about/</code></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================
+         EDUCATION + EXPERIENCE — ການສຶກສາ ແລະ ປະສົບການ
+    =================================================== -->
+    <section class="section section-alt" id="education">
+      <div class="container">
+        <p class="section-kicker" data-reveal>// ການສຶກສາ &amp; ປະສົບການ</p>
+        <h2 class="section-title" data-reveal>ເສັ້ນທາງການຮຽນ ແລະ ການເຝິກຂອງຂ້ອຍ</h2>
+
+        <div class="track">
+          <!-- ການສຶກສາ -->
+          <article class="track-item glass-card edge-glow" data-reveal>
+            <div class="track-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="track-body">
+              <div class="track-meta">
+                <span class="track-badge">ການສຶກສາ</span>
+                <span class="track-year">ນັກສຶກສາ ປີ III</span>
+              </div>
+              <h3>Lao Top College</h3>
+              <p class="track-role">ວິຊາ IT – App Developer</p>
+              <p class="track-desc">
+                ກຳລັງສຶກສາສາຂາໄອທີ ພາກພິເສດການພັດທະນາແອັບພລິເຄຊັນ
+                ໄດ້ຮຽນທັງພື້ນຖານການຂຽນໂປຣແກຣມ ການອອກແບບໜ້າຈໍ
+                ແລະ ການສ້າງແອັບພລິເຄຊັນໃນທາງປະຕິບັດ
+              </p>
+            </div>
+          </article>
+
+          <!-- ປະສົບການ -->
+          <article class="track-item glass-card edge-glow" id="experience" data-reveal>
+            <div class="track-icon"><i class="fa-solid fa-video"></i></div>
+            <div class="track-body">
+              <div class="track-meta">
+                <span class="track-badge">ປະສົບການ</span>
+                <span class="track-year">CCTV Training and Configuration</span>
+              </div>
+              <h3>Tommy Computer GT</h3>
+              <p class="track-role">Computer Training Center</p>
+              <p class="track-desc">
+                ເຄີຍໄປເຝິກ ແລະ ຮຽນຮູ້ການກ້ອງວົງຈອນ ຢູ່ທີສູນເຝິກອົບຮົມຄອມພິວເຕີ
+                ຮ້ານ Tommy Computer GT ກ່ຽວກັບ CCTV ການ configure ກ້ອງວົງຈອນ
+                ໄດ້ຮຽນທັງພື້ນຖານລະບົບເຝົ້າລະວັນ ແລະ ການຕັ້ງຄ່າກ້ອງໃນທາງປະຕິບັດ
+              </p>
+              <div class="track-photos">
+                <div class="photo-placeholder">
+                  <i class="fa-solid fa-camera"></i>
+                  <span>ຮູບຝຶກ 1</span>
+                </div>
+                <div class="photo-placeholder">
+                  <i class="fa-solid fa-camera"></i>
+                  <span>ຮູບຝຶກ 2</span>
+                </div>
+                <div class="photo-placeholder">
+                  <i class="fa-solid fa-camera"></i>
+                  <span>ຮູບຝຶກ 3</span>
+                </div>
+              </div>
+              <p class="exp-note">💡 ໃສ່ຮູບຈິງທີ່ <code>images/training/</code> ແລ້ວແກ້ໃນ <code>index.html</code></p>
+            </div>
+          </article>
+        </div>
+
+        <!-- ຕົວເລກສະຫຼຸບ — JS ນັບຂຶ້ນເມື່ອເລື່ອນເຖິງ -->
+        <div class="stats-grid" data-reveal>
+          <div class="stat-card glass-card edge-glow">
+            <span class="stat-number" data-count="3">0</span>
+            <span class="stat-label">ປີສຶກສາ IT</span>
+          </div>
+          <div class="stat-card glass-card edge-glow">
+            <span class="stat-number" data-count="8">0</span>
+            <span class="stat-label">ທັກສະຫຼັກ</span>
+          </div>
+          <div class="stat-card glass-card edge-glow">
+            <span class="stat-number" data-count="3">0</span>
+            <span class="stat-label">ໂຄງການ</span>
+          </div>
+          <div class="stat-card glass-card edge-glow">
+            <span class="stat-number" data-count="1">0</span>
+            <span class="stat-label">ປະສົບການຝຶກ CCTV</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================
+         SKILLS — ທັກສະ (ບໍ່ມີ % ທີ່ແຕ່ງ)
+    =================================================== -->
+    <section class="section" id="skills">
+      <div class="container">
+        <p class="section-kicker" data-reveal>// ທັກສະ</p>
+        <h2 class="section-title" data-reveal>ເຕັກໂນໂລຊີ ທີ່ຂ້ອຍໃຊ້</h2>
+
+        <div class="skill-cards">
+          <div class="skill-card glass-card edge-glow" data-reveal>
+            <i class="devicon-html5-plain colored"></i>
+            <h4>HTML</h4>
+            <p>ໂຄງສ້າງໜ້າເວັບ</p>
+          </div>
+          <div class="skill-card glass-card edge-glow" data-reveal>
+            <i class="devicon-css3-plain colored"></i>
+            <h4>CSS</h4>
+            <p>ຕົກແຕ່ງໜ້າເວັບ</p>
+          </div>
+          <div class="skill-card glass-card edge-glow" data-reveal>
+            <i class="devicon-javascript-plain colored"></i>
+            <h4>JavaScript</h4>
+            <p>ເຮັດໃຫ້ເວັບມີຊີວິດ</p>
+          </div>
+          <div class="skill-card glass-card edge-glow" data-reveal>
+            <i class="devicon-bootstrap-plain colored"></i>
+            <h4>Bootstrap</h4>
+            <p>Framework ຕົກແຕ່ງ</p>
+          </div>
+          <div class="skill-card glass-card edge-glow" data-reveal>
+            <i class="devicon-flutter-plain colored"></i>
+            <h4>Flutter</h4>
+            <p>ແອັບ iOS &amp; Android</p>
+          </div>
+          <div class="skill-card glass-card edge-glow" data-reveal>
+            <i class="devicon-csharp-plain colored"></i>
+            <h4>C#</h4>
+            <p>ພາສາຂຽນໂປຣແກຣມ</p>
+          </div>
+          <div class="skill-card glass-card edge-glow" data-reveal>
+            <i class="devicon-github-original"></i>
+            <h4>GitHub</h4>
+            <p>ຈັດການໂຄດ</p>
+          </div>
+          <div class="skill-card glass-card edge-glow" data-reveal>
+            <i class="devicon-canva-original colored"></i>
+            <h4>Canva</h4>
+            <p>ອອກແບບດີໄຊນ໌</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================
+         MUSIC — ກ່ອງເພງແບບ Spotify (placeholder)
+    =================================================== -->
+    <section class="section section-alt" id="music">
+      <div class="container music-wrap">
+        <p class="section-kicker" data-reveal>// ໂມງດົນຕີ</p>
+        <h2 class="section-title" data-reveal>ມໍລະສົມຄວາມຄິດ. ດົນຕີເຢັນ ຂ້ອຍຟັງໃນຕອນເຮັດວຽກ</h2>
+
+        <div class="music-card glass-card edge-glow" data-reveal>
+          <div class="music-art">
+            <i class="fa-brands fa-spotify"></i>
+          </div>
+          <div class="music-info">
+            <span class="music-live"><span class="live-dot"></span> ກຳລັງຟັງຢູ່</span>
+            <h3>Midnight Code <small>(demo)</small></h3>
+            <p>The Loopers <small>— ຊື່ຕົວຢ່າງ</small></p>
+            <div class="music-bar"><div class="music-progress"></div></div>
+            <!-- TODO: ແທນ href="#" ດ້ວຍລິງກ໌ Spotify ຈິງ ແລ້ວປ່ຽນເປັນ iframe ໄດ້ເລີຍ -->
+            <a href="#" class="music-link" aria-label="ເປີດ Spotify (ຍັງເປັນຕົວຢ່າງ)">
+              <i class="fa-brands fa-spotify"></i> ຟັງໃນ Spotify <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+            <p class="exp-note">💡 ກຳລັງໃຊ້ຊື່ເພງປອມ — ປ່ຽນເປັນ playlist ຈິງໄດ້ທີ່ນີ້</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================
+         PROJECTS — ໂຄງການ (placeholder ເທົ່ານັ້ນ)
+    =================================================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <p class="section-kicker" data-reveal>// ໂຄງການ</p>
+        <h2 class="section-title" data-reveal>ຜົນງານທີ່ຈະມາເຖິງ</h2>
+        <p class="section-sub" data-reveal>ໂຄງການຕົວຈິງກຳລັງພັດທະນາ ແລະ ຈະອັບເດດຂຶ້ນຢ່າງຕໍ່ເນື່ອງ</p>
+
+        <!-- ປຸ່ມກອງປະເພດໂຄງການ -->
+        <div class="project-tabs" role="tablist" aria-label="ກອງໂຄງການ">
+          <button class="project-tab active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="project-tab" data-filter="web" role="tab" aria-selected="false">Web</button>
+          <button class="project-tab" data-filter="app" role="tab" aria-selected="false">App</button>
+          <button class="project-tab" data-filter="other" role="tab" aria-selected="false">Other</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project-card glass-card edge-glow" data-category="app" data-reveal>
+            <!-- SLOT ຮູບ: ເມື່ອມີໄຟລ໌ຈິງ ແທນ .thumb-placeholder ດ້ວຍ
+                 <img src="images/projects/project-1.jpg" alt="ໜ້າຈໍໂຄງການແອັບ" /> -->
+            <div class="project-thumb">
+              <div class="thumb-placeholder">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+                <span>project-1.jpg</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>ໂຄງການແອັບພລິເຄຊັນ</h3>
+              <p>ກຳລັງພັດທະນາ — ລາຍລະອຽດຈະອັບເດດພາຍຫຼັງ</p>
+              <div class="project-tags">
+                <span>Flutter</span><span>Dart</span>
+              </div>
+              <div class="project-links">
+                <a href="#" aria-label="ເບິ່ງຕົວຢ່າງ"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                <a href="#" aria-label="ໂຄດ"><i class="fa-brands fa-github"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass-card edge-glow" data-category="web" data-reveal>
+            <!-- SLOT ຮູບ: ແທນທີ່ດ້ວຍ <img src="images/projects/project-2.jpg" alt="ໜ້າຈໍໂຄງການເວັບ" /> -->
+            <div class="project-thumb">
+              <div class="thumb-placeholder">
+                <i class="fa-solid fa-globe"></i>
+                <span>project-2.jpg</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>ໂຄງການເວັບໄຊ</h3>
+              <p>ກຳລັງພັດທະນາ — ລາຍລະອຽດຈະອັບເດດພາຍຫຼັງ</p>
+              <div class="project-tags">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+              </div>
+              <div class="project-links">
+                <a href="#" aria-label="ເບິ່ງຕົວຢ່າງ"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                <a href="#" aria-label="ໂຄດ"><i class="fa-brands fa-github"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass-card edge-glow" data-category="other" data-reveal>
+            <!-- SLOT ຮູບ: ແທນທີ່ດ້ວຍ <img src="images/projects/project-3.jpg" alt="ໜ້າຈໍໂຄງການອື່ນ" /> -->
+            <div class="project-thumb">
+              <div class="thumb-placeholder">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span>project-3.jpg</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>ໂຄງການໃໝ່ໆ</h3>
+              <p>ກຳລັງຄິດແນວຄິດ — ລາຍລະອຽດຈະອັບເດດພາຍຫຼັງ</p>
+              <div class="project-tags">
+                <span>C#</span><span>Canva</span>
+              </div>
+              <div class="project-links">
+                <a href="#" aria-label="ເບິ່ງຕົວຢ່າງ"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                <a href="#" aria-label="ໂຄດ"><i class="fa-brands fa-github"></i></a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="exp-note" data-reveal>💡 ຊ່ອງຮູບກຽມພ້ອມແລ້ວ — ໃສ່ໄຟລ໌ <code>project-1.jpg … project-3.jpg</code> ໃນ <code>images/projects/</code> ແລ້ວແທນ <code>.thumb-placeholder</code> ດ້ວຍ <code>&lt;img&gt;</code></p>
+      </div>
+    </section>
+
+    <!-- ==================================================
+         CONTACT — ຕິດຕໍ່
+    =================================================== -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <p class="section-kicker" data-reveal>Inbox me</p>
+        <h2 class="section-title" data-reveal>ສົນໃຈ ຕິດຕໍ່ວຽກ<span class="gradient-text">Matthew</span></h2>
+        <p class="section-sub" data-reveal>ມີໂຄງການນ່າສົນໃຈ ຫຼື ຢາກພົວພັນຮຽນກັນ ຕິດຕໍ່ມາໄດ້ເລີຍ</p>
+
+        <div class="contact-grid">
+          <!-- TODO: ຊື່ປອມ — ແທນດ້ວຍ URL ແລະຊື່ຈິງເມື່ອພ້ອມ -->
+          <a class="contact-card glass-card edge-glow" href="#" data-reveal>
+            <i class="fa-brands fa-facebook"></i>
+            <div>
+              <h3>Facebook</h3>
+              <p>Matthew S. <small>(demo)</small></p>
+            </div>
+            <i class="fa-solid fa-arrow-right contact-arrow"></i>
+          </a>
+
+          <a class="contact-card glass-card edge-glow" href="https://www.tiktok.com/@thunjiro" target="_blank" rel="noopener" data-reveal>
+            <i class="fa-brands fa-tiktok"></i>
+            <div>
+              <h3>TikTok</h3>
+              <p>@thunjiro</p>
+            </div>
+            <i class="fa-solid fa-arrow-right contact-arrow"></i>
+          </a>
+
+          <!-- TODO: ອີເມວປອມ — ແທນດ້ວຍອີເມວຈິງ -->
+          <a class="contact-card glass-card edge-glow" href="#" data-reveal>
+            <i class="fa-solid fa-envelope"></i>
+            <div>
+              <h3>Email</h3>
+              <p>matthew.demo@example.com <small>(demo)</small></p>
+            </div>
+            <i class="fa-solid fa-arrow-right contact-arrow"></i>
+          </a>
+
+          <!-- TODO: ຊື່ຜູ້ໃຊ້ປອມ — ແທນດ້ວຍ GitHub ຈິງ -->
+          <a class="contact-card glass-card edge-glow" href="#" data-reveal>
+            <i class="fa-brands fa-github"></i>
+            <div>
+              <h3>GitHub</h3>
+              <p>@matthew-demo <small>(demo)</small></p>
+            </div>
+            <i class="fa-solid fa-arrow-right contact-arrow"></i>
+          </a>
+        </div>
+           <form class="contact-form" id="contactForm" data-reveal>
+            <div class="form-row">
+              <input type="text" id="name" placeholder="Your name.........." required />
+              <input type="email" id="email" placeholder="Your Email......." required />
+            </div>
+            <textarea id="message" rows="5" placeholder="Type your message..." required></textarea>
+            <button type="submit" class="btn btn-primary btn-full">
+              Message<i class="fa-solid fa-paper-plane"></i>
+            </button>
+            <p class="form-status" id="formStatus"></p>
+          </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER — 3 ຄອລັນແບບເວັບຕົວຢ່າງ ===== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="footer-name">Matthew<span class="footer-name-suffix">.dev</span></span>
+        <p class="footer-tagline">
+          ສ້າງປະສົບການຢູ່ເວັບຍຸກໃໝ່ ດ້ວຍໂຄດທີ່ພິຖີພອນ
+          ຕົວອັກສອນທີ່ຈະແຈ້ງ ແລະ ມິຕິທີ່ໜ້າສົນໃຈ
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>ນຳທາງ</h4>
+        <ul>
+          <li><a href="#home">ໜ້າຫຼັກ</a></li>
+          <li><a href="#about">ກ່ຽວກັບຂ້ອຍ</a></li>
+          <li><a href="#projects">ໂຄງການ</a></li>
+          <li><a href="#contact">ຕິດຕໍ່</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>ຕິດຕໍ່</h4>
+        <ul>
+          <!-- TODO: 3 ລິງກ໌ລຸ່ມນີ້ເປັນຂໍ້ມູນປອມ ລໍຖ້າແທນດ້ວຍຂໍ້ມູນຈິງ -->
+          <li><a href="#">Facebook — Matthew S. (demo)</a></li>
+          <li><a href="https://www.tiktok.com/@thunjiro" target="_blank" rel="noopener">TikTok — @thunjiro</a></li>
+          <li><a href="#">Email — matthew.demo@example.com</a></li>
+          <li><a href="#">GitHub — @matthew-demo</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> Novice Seub KEOMANEESOUK (Matthew) — ສປປ ລາວ 🇱🇦os All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ປຸ່ມເລື່ອນຂຶ້ນເທິງສຸດ -->
+  <button class="back-top" id="backTop" aria-label="ກັບຂຶ້ນເທິງສຸດ">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+</body>
+</html>
